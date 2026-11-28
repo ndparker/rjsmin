@@ -53,6 +53,15 @@ def save(name, value):
         fp.write(value)
 
 
+def test_private_fields():
+    """Keep the line breaks that terminate private field declarations."""
+    script = "class A { #a\n#b = 1\n#c }"
+    expected = "class A{#a\n#b=1\n#c}"
+    for minify in (py_jsmin, py_jsmin2, c_jsmin):
+        for keep_bang_comments in (False, True):
+            assert minify(script, keep_bang_comments=keep_bang_comments) == expected
+
+
 def test_basic():
     """Test basic.js"""
     # pylint: disable = unidiomatic-typecheck

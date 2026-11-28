@@ -51,7 +51,7 @@ def _make_charmask():
     regex_cc_dull = r"[^\\\]\r\n]"
 
     id_literal = r"[^\000-#%-,./:-@\[-^\140{-~-]"
-    id_literal_open = r'[^\000-\040"#%-\047)*,./:-@\\-^\140|-~]'
+    id_literal_open = r'[^\000-\040"%-\047)*,./:-@\\-^\140|-~]'
     id_literal_close = r"[^\000-!#%&(*,./:-@\[\\^{|~]"
     post_regex_off = r"[^\000-\040&)+,.:;=?\]|}-]"
     a_z = r"[a-z]"
